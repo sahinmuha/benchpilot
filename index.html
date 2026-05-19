@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BenchPilot AI</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark">BP</span>
+          <div>
+            <strong>BenchPilot</strong>
+            <span>B2B Benchmarking</span>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Sections">
+          <button class="nav-item active" type="button" data-view="overview">
+            <span class="icon" aria-hidden="true">&#8769;</span>
+            Overview
+          </button>
+          <button class="nav-item" type="button" data-view="competitors">
+            <span class="icon" aria-hidden="true">&#9633;</span>
+            Competitors
+          </button>
+          <button class="nav-item" type="button" data-view="signals">
+            <span class="icon" aria-hidden="true">&#9676;</span>
+            Signals
+          </button>
+          <button class="nav-item" type="button" data-view="playbooks">
+            <span class="icon" aria-hidden="true">&#8599;</span>
+            Playbooks
+          </button>
+        </nav>
+
+        <div class="sidebar-panel">
+          <span class="panel-label">Benchmark Set</span>
+          <strong>Mid-market SaaS</strong>
+          <p>7 tracked companies, refreshed 18 minutes ago.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Live benchmark workspace</p>
+            <h1>Revenue team performance against your market</h1>
+          </div>
+          <div class="toolbar" aria-label="Workspace actions">
+            <button class="icon-button" type="button" id="refreshButton" aria-label="Refresh benchmarks" title="Refresh benchmarks">&#8635;</button>
+            <button class="icon-button" type="button" id="exportButton" aria-label="Export report" title="Export report">&#8681;</button>
+            <button class="primary-button" type="button" id="uploadButton">Upload KPIs</button>
+          </div>
+        </header>
+
+        <section class="control-strip" aria-label="Benchmark controls">
+          <label>
+            Segment
+            <select id="segmentSelect">
+              <option value="mid-market">Mid-market SaaS</option>
+              <option value="enterprise">Enterprise SaaS</option>
+              <option value="agency">B2B agencies</option>
+            </select>
+          </label>
+          <label>
+            Region
+            <select id="regionSelect">
+              <option value="global">Global</option>
+              <option value="us">United States</option>
+              <option value="emea">EMEA</option>
+            </select>
+          </label>
+          <label>
+            Focus
+            <select id="focusSelect">
+              <option value="growth">Growth</option>
+              <option value="retention">Retention</option>
+              <option value="positioning">Positioning</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="score-band" aria-label="Benchmark score summary">
+          <div class="score-hero">
+            <span>Benchmark score</span>
+            <strong id="benchmarkScore">78</strong>
+            <p id="scoreSummary">Ahead of peer median, behind top quartile on conversion and review momentum.</p>
+          </div>
+          <div class="metric-grid">
+            <article>
+              <span>Pipeline velocity</span>
+              <strong id="velocityMetric">+14%</strong>
+              <p>vs peer median</p>
+            </article>
+            <article>
+              <span>Win rate</span>
+              <strong id="winRateMetric">22%</strong>
+              <p>top quartile is 31%</p>
+            </article>
+            <article>
+              <span>Churn risk</span>
+              <strong id="churnMetric">Medium</strong>
+              <p>2 signals rising</p>
+            </article>
+            <article>
+              <span>Pricing fit</span>
+              <strong id="pricingMetric">B+</strong>
+              <p>packaging gap detected</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <div class="content-panel span-7">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Competitive benchmark</p>
+                <h2>Where you win and lose</h2>
+              </div>
+              <div class="segmented" role="group" aria-label="Benchmark metric">
+                <button type="button" class="segment active" data-metric="growth">Growth</button>
+                <button type="button" class="segment" data-metric="sales">Sales</button>
+                <button type="button" class="segment" data-metric="brand">Brand</button>
+              </div>
+            </div>
+            <div class="benchmark-table" id="benchmarkTable" aria-live="polite"></div>
+          </div>
+
+          <div class="content-panel span-5">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Market map</p>
+                <h2>Positioning spread</h2>
+              </div>
+            </div>
+            <div class="position-map" id="positionMap" aria-label="Positioning map"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot own"></i>You</span>
+              <span><i class="legend-dot competitor"></i>Competitor</span>
+              <span><i class="legend-dot target"></i>Target</span>
+            </div>
+          </div>
+
+          <div class="content-panel span-5">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">AI recommendations</p>
+                <h2>Next best moves</h2>
+              </div>
+            </div>
+            <div class="recommendations" id="recommendations"></div>
+          </div>
+
+          <div class="content-panel span-7">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Signal timeline</p>
+                <h2>Changes that matter this week</h2>
+              </div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
